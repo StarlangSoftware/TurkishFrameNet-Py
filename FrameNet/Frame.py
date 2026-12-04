@@ -2,6 +2,7 @@ class Frame:
     __name: str
     __lexical_units: list
     __frame_elements: list
+    __frame_element_definitions: list
 
     def __init__(self, name: str):
         """
@@ -10,6 +11,7 @@ class Frame:
         """
         self.__lexical_units = []
         self.__frame_elements = []
+        self.__frame_element_definitions = []
         self.__name = name
 
     def addLexicalUnit(self, lexicalUnit: str):
@@ -19,12 +21,14 @@ class Frame:
         """
         self.__lexical_units.append(lexicalUnit)
 
-    def addFrameElement(self, frameElement: str):
+    def addFrameElement(self, frameElement: str, frameElementDefinition: str):
         """
         Adds a new frame element to the current frame
         :param frameElement: Frame element to be added
+        :param frameElementDefinition: Frame element definition to be added
         """
         self.__frame_elements.append(frameElement)
+        self.__frame_element_definitions.append(frameElementDefinition)
 
     def lexicalUnitExists(self, synSetId: str) -> bool:
         """
@@ -49,6 +53,14 @@ class Frame:
         :return: The frame element at position index in the frameElements array
         """
         return self.__frame_elements[index]
+
+    def getFrameElementDefinition(self, index: int) -> str:
+        """
+        Accessor for a given index in the frameElementDefinitions array.
+        :param index: Index of the frame element definition
+        :return: The frame element definition at position index in the frameElementDefinitions array
+        """
+        return self.__frame_element_definitions[index]
 
     def lexicalUnitSize(self) -> int:
         """

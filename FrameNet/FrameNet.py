@@ -24,7 +24,10 @@ class FrameNet:
                         frame.addLexicalUnit(lexical_unit.text)
                 elif child_node.tag == "FRAME_ELEMENTS":
                     for frame_element in child_node:
-                        frame.addFrameElement(frame_element.text)
+                        if "definition" in frame_element.attrib:
+                            frame.addFrameElement(frame_element.text, frame_element.attrib["definition"])
+                        else:
+                            frame.addFrameElement(frame_element.text, "")
             self.__frames.append(frame)
 
     def lexicalUnitExists(self, synSetId: str) -> bool:
